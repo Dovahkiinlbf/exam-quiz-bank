@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🔥 数电一夜通关救命营 · 刘博菲的计科题库</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+      padding-bottom: 72px;
+    }
+    /* Math Overbars */
+    .ov { text-decoration: overline; font-weight: 700; padding: 0 1px; }
+    .bar { display: inline-block; border-top: 1.8px solid currentColor; padding: 1px 2px 0; line-height: 1.25; }
+    .bar2 { display: inline-block; border-top: 2px solid currentColor; padding: 2px 3px 0; line-height: 1.3; }
+    .math { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 16px; letter-spacing: 0.2px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { max-width: 860px; margin: 0 auto; padding: 10px 14px; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 10px; border-radius: 10px;
+      background: #f1f5f9; color: var(--text); text-decoration: none;
+      font-size: 13px; font-weight: 700; white-space: nowrap;
+    }
+    .back-btn:hover { background: #e2e8f0; }
+    .page-title { font-size: 15.5px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; white-space: nowrap;
+    }
+
+    /* 3 Segmented Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      margin-top: 9px; background: #f1f5f9; padding: 4px; border-radius: 12px;
+    }
+    .tab-btn {
+      border: none; background: transparent; padding: 8px 4px; border-radius: 9px;
+      font-size: 13px; font-weight: 800; color: var(--muted); cursor: pointer; transition: all .15s;
+    }
+    .tab-btn.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+
+    .jump-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
+    .jump-bar::-webkit-scrollbar { display: none; }
+    .jump-pill {
+      flex: 0 0 auto; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #f8fafc; color: #475569; border: 1px solid var(--border); text-decoration: none; cursor: pointer;
+    }
+    .jump-pill:hover, .jump-pill.active { background: var(--primary-soft); color: var(--primary); border-color: #93c5fd; }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 14px; }
+    .hidden { display: none !important; }
+
+    .banner {
+      background: linear-gradient(135deg, #fff7ed 0%, #eff6ff 100%);
+      border: 1px solid #fed7aa; border-radius: 14px; padding: 13px 15px; margin-bottom: 14px;
+      font-size: 13.5px; color: #334155;
+    }
+    .banner strong { color: var(--accent); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15,23,42,.03);
+      scroll-margin-top: 155px;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border);
+    }
+    .card-title { font-size: 16px; font-weight: 800; margin: 0; color: #0f172a; }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .tag-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #bbf7d0; }
+    .tag-hot { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .tag-blue { background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe; }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid #ddd6fe; }
+
+    .tip-box {
+      background: var(--ok-soft); border: 1px solid #bbf7d0; border-radius: 10px;
+      padding: 10px 12px; margin: 8px 0; font-size: 14px; color: #14532d;
+    }
+    .warn-box {
+      background: var(--danger-soft); border: 1px solid #fecaca; border-radius: 10px;
+      padding: 10px 12px; margin: 8px 0; font-size: 13.5px; color: #991b1b;
+    }
+    .step-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin: 8px 0; font-size: 14px;
+    }
+    .ans-box {
+      background: #ecfdf5; border: 1.5px solid #86efac; border-radius: 10px;
+      padding: 10px 12px; margin: 10px 0;
+    }
+    .ans-lbl { font-size: 12px; font-weight: 800; color: #047857; margin-bottom: 3px; }
+    .ans-val { font-size: 15px; font-weight: 800; color: #065f46; }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; margin: 8px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: center; }
+    th { background: #f1f5f9; font-weight: 800; color: #334155; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: all .15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #c2410c; }
+    .btn-soft { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+    .btn-soft:hover { background: #e2e8f0; }
+    .btn-ok { background: var(--ok); color: #fff; }
+
+    /* Original Questions */
+    .q-img { max-width: 100%; height: auto; display: block; margin: 8px auto; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; padding: 4px; }
+    .svg-box { overflow-x: auto; text-align: center; margin: 8px 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; }
+    .q-sol { margin-top: 8px; }
+    .hide-answers .q-sol { display: none; }
+    .hide-answers .q-sol.revealed { display: block; }
+    .reveal-btn { display: none; margin-top: 8px; }
+    .hide-answers .reveal-btn { display: inline-flex; }
+
+    /* Trainer UI */
+    .drill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .drill-chip {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 12px; padding: 9px 10px;
+      text-align: left; cursor: pointer; transition: all .15s; position: relative;
+    }
+    .drill-chip:hover { border-color: #93c5fd; }
+    .drill-chip.active { border-color: var(--primary); background: var(--primary-soft); }
+    .drill-chip .dc-t { font-size: 13.5px; font-weight: 800; color: #0f172a; display: block; }
+    .drill-chip .dc-s { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
+    .drill-chip .dc-ok { position: absolute; top: 6px; right: 7px; font-size: 12px; font-weight: 800; color: var(--ok); }
+
+    .trainer-stage {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px;
+      box-shadow: 0 2px 8px rgba(15,23,42,.05);
+    }
+    .tr-prompt { font-size: 16px; font-weight: 800; margin: 8px 0 12px; color: #0f172a; }
+    .tr-inputs { display: grid; gap: 10px; margin: 12px 0; }
+    .tr-field { display: flex; flex-direction: column; gap: 4px; }
+    .tr-field label { font-size: 13px; font-weight: 700; color: #475569; }
+    .tr-field input {
+      padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 15px; font-family: ui-monospace, Consolas, monospace; font-weight: 700;
+    }
+    .tr-field input:focus { outline: none; border-color: var(--primary); }
+    .tr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tr-feedback { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+    .fb-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #86efac; }
+    .fb-err { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+
+    /* Checklist Progress */
+    .prog-bar { background: #e2e8f0; height: 8px; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+    .prog-fill { background: linear-gradient(90deg, #f97316, #22c55e); height: 100%; transition: width .3s; }
+
+    .to-top {
+      position: fixed; right: 16px; bottom: 18px; z-index: 40;
+      width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; box-shadow: 0 4px 12px rgba(15,23,42,.15); font-size: 18px; cursor: pointer;
+    }
+    ul { margin: 6px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    @media (max-width: 520px) {
+      .tab-btn { font-size: 12px; padding: 8px 2px; }
+      .drill-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="top-row">
+        <a class="back-btn" href="./index.html">← 返回题库</a>
+        <h1 class="page-title">🔥 数电一夜通关救命营</h1>
+        <span class="top-badge">明早保过版</span>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabBtnCram" onclick="switchTab('cram')">⚡ 20分钟套路</button>
+        <button class="tab-btn" id="tabBtnOrig" onclick="switchTab('orig')">📝 21道原题精讲</button>
+        <button class="tab-btn" id="tabBtnLab" onclick="switchTab('lab')">🎲 无限换数练</button>
+      </div>
+      <div class="jump-bar" id="jumpCram">
+        <a class="jump-pill" href="#plan">⏰ 今晚时间表</a>
+        <a class="jump-pill" href="#r1">① 进制转换</a>
+        <a class="jump-pill" href="#r2">② 原反补码</a>
+        <a class="jump-pill" href="#r3">③ BCD&格雷</a>
+        <a class="jump-pill" href="#r4">④ 波形图</a>
+        <a class="jump-pill" href="#r5">⑤ 反演&对偶</a>
+        <a class="jump-pill" href="#r6">⑥ 门符号&CMOS</a>
+        <a class="jump-pill" href="#r7">⑦ 卡诺图&与非</a>
+        <a class="jump-pill" href="#r8">⑧ 大题4步模板</a>
+      </div>
+      <div class="jump-bar hidden" id="jumpOrig">
+        <button class="jump-pill" id="btnToggleHide" onclick="toggleHideAnswers()">👀 遮住答案自己试</button>
+        <a class="jump-pill" href="#oq1">1-8 进制码制</a>
+        <a class="jump-pill" href="#oq9">9-13 波形&反演</a>
+        <a class="jump-pill" href="#oq14">14-19 化简&CMOS</a>
+        <a class="jump-pill" href="#oq20">20-21 组合大题</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- ==================== TAB 1: 20分钟保命套路 ==================== -->
+    <div id="panelCram">
+      <div class="banner" id="plan">
+        <strong>🎉 先别慌！老师已经把最难的后半本书全砍掉了！</strong><br>
+        本次只考前 4 章的 <b>8 个固定套路</b>（完全不考触发器/计数器/时序电路）。今晚按 <b>3 小时极限路线</b> 走，零基础也能稳稳及格：
+        <ul>
+          <li><b>第 1 步（20:40–21:05，25 分钟）</b>：看完本页 <b>8 张傻瓜卡片</b>，只背规则不问原理；</li>
+          <li><b>第 2 步（21:05–22:15，70 分钟）</b>：切到 <b>「🎲 无限换数练」</b>，把①～⑥送分题每类练对 <b>3 道新数据</b>（这部分稳拿 45～55 分！）；</li>
+          <li><b>第 3 步（22:15–23:15，60 分钟）</b>：切到 <b>「📝 21道原题精讲」</b>，重点把 <b>题 14～21</b> 亲手在草稿纸上照抄+仿写 1 遍（吃下大题 30+ 步骤分！）；</li>
+          <li><b>第 4 步（23:15–23:45，30 分钟）</b>：回主页点 <b>🔌 数字电子技术基础 → ⚡ 考前必背选/判/填送分卷（30题）</b> 刷一遍睡觉！</li>
+        </ul>
+      </div>
+
+      <!-- Rule 1 -->
+      <div class="card" id="r1">
+        <div class="card-head">
+          <h2 class="card-title">① 进制转换（必考送分 · 5分钟学会）</h2>
+          <span class="tag tag-ok">第一梯队 · 必拿满分</span>
+        </div>
+        <div class="tip-box">
+          <b>🌟 万能中介法：永远把【二进制】当桥梁！</b><br>
+          十进制 → 二进制 → 八进制 / 十六进制，一套方法通杀全部！
+        </div>
+        <div class="step-box">
+          <b>1. 十进制 → 二进制（8421 凑数法，不列长除法！）</b><br>
+          背下 2 的幂：<span class="mono">128, 64, 32, 16, 8, 4, 2, 1</span>。<br>
+          例：<span class="mono">43 = 32 + 8 + 2 + 1</span> → 凑到的写 <b>1</b>，没凑到的写 <b>0</b> → <span class="mono">101011</span>。<br><br>
+          <b>2. 二进制 → 八进制 / 十六进制（以小数点为中心向两边切！）</b><br>
+          • <b>转八进制</b>：每 <b>3 位</b> 一组（权 4-2-1），整数<b>左</b>补 0，小数<b>右</b>补 0。<br>
+          • <b>转十六进制</b>：每 <b>4 位</b> 一组（权 8-4-2-1），记住 <span class="mono">10=A, 11=B, 12=C, 13=D, 14=E, 15=F</span>。<br><br>
+          <b>3. 二进制 → 十进制（按权相加）</b><br>
+          小数点左边：<span class="mono">… 16, 8, 4, 2, 1</span>；小数点右边：<span class="mono">0.5, 0.25, 0.125, 0.0625</span>。有 1 就加！
+        </div>
+      </div>
+
+      <!-- Rule 2 -->
+      <div class="card" id="r2">
+        <div class="card-head">
+          <h2 class="card-title">② 原码 / 反码 / 补码（1分钟秒杀）</h2>
+          <span class="tag tag-ok">第一梯队 · 必拿满分</span>
+        </div>
+        <div class="tip-box">
+          • <b>正数（+）</b>：符号位写 <b>0</b>，<b>原码 = 反码 = 补码</b>（三码完全一样！）。<br>
+          • <b>负数（-）</b>：符号位写 <b>1</b>，数值位照抄得<b>原码</b> → 符号位不动，数值全取反得<b>反码</b> → 反码 + 1 得<b>补码</b>。
+        </div>
+        <div class="step-box">
+          <b>⚡ 负数补码 3 秒秒杀口诀（不用算加法！）：</b><br>
+          原码从右往左看，<b>遇到第一个 1（含它右边所有的 0）照抄不动</b>，它左边一直到符号位之前<b>全部取反</b>！<br>
+          例：<span class="mono">-1110</span> → 原码 <span class="mono">1 1110</span> → 右起第一个 1 是倒数第 2 位（<span class="mono">10</span> 不动），左边 <span class="mono">11</span> 取反成 <span class="mono">00</span> → 补码 <span class="mono">1 0010</span>！
+        </div>
+      </div>
+
+      <!-- Rule 3 -->
+      <div class="card" id="r3">
+        <div class="card-head">
+          <h2 class="card-title">③ 8421BCD 码 & 格雷码（Gray 码）</h2>
+          <span class="tag tag-ok">第一梯队 · 必拿满分</span>
+        </div>
+        <div class="step-box">
+          <b>1. 十进制 ↔ 8421BCD 码：4 位一刀切！</b><br>
+          • 十 → BCD：每一位十进制数<b>单独</b>写成 4 位二进制。例：<span class="mono">43 → 0100 0011</span>。<br>
+          • BCD → 十：4 位一组算 8421 拼起来。例：<span class="mono">1001 0111 → 97</span>。<br>
+          • <b>高频选择题考点</b>：<span class="mono">1010～1111</span>（10～15）是 8421BCD 的<b>非法码（伪码）</b>！<br><br>
+          <b>2. 二进制 → 格雷码：最高位照抄，其余相邻两位异或！</b>（相同出 0，不同出 1）<br>
+          例：<span class="mono">101101</span> → 照抄 <span class="mono">1</span>，然后 <span class="mono">1⊕0=1, 0⊕1=1, 1⊕1=0, 1⊕0=1, 0⊕1=1</span> → <span class="mono">111011</span>。<br><br>
+          <b>3. 格雷码 → 二进制：最高位照抄，【算出的上一位】异或【当前格雷位】！</b><br>
+          例：<span class="mono">10110</span> → <span class="mono">1</span> → <span class="mono">1⊕0=1</span> → <span class="mono">1⊕1=0</span> → <span class="mono">0⊕1=1</span> → <span class="mono">1⊕0=1</span> → <span class="mono">11011</span>。
+        </div>
+        <div class="warn-box">⚠️ 避坑红线：8421BCD 码<b>千万不要</b>先转成纯二进制！如 43 的二进制是 101011，但 8421BCD 码是 <b>0100 0011</b>！</div>
+      </div>
+
+      <!-- Rule 4 -->
+      <div class="card" id="r4">
+        <div class="card-head">
+          <h2 class="card-title">④ 数字波形题（看图读数 & 画输出波形）</h2>
+          <span class="tag tag-ok">第一梯队 · 白送分</span>
+        </div>
+        <div class="step-box">
+          <b>1. 给波形写二进制数（对应原题 9）：</b><br>
+          • 高电平 = <b>1</b>，低电平 = <b>0</b>；<br>
+          • 对准上方时钟脉冲 <span class="mono">0, 1, 2, …, 7</span> 逐格往下读电平；<br>
+          • 看清 <b>MSB（最高位）</b> 和 <b>LSB（最低位）</b> 标在哪一头：一般 MSB 在左、LSB 在右，直接从左往右抄下来就行！<br><br>
+          <b>2. 给输入 A、B 波形画门电路输出（对应原题 13）：</b><br>
+          • 拿尺子沿 A、B <b>每一次跳变沿</b>画竖直虚线切成小格；<br>
+          • 每一小格套口诀画高低电平：<br>
+            - <b>与非门</b>：只在 <b>A、B 同时为高</b>时掉下去成 <b>0</b>，其余全画 <b>1</b>！<br>
+            - <b>或非门</b>：只在 <b>A、B 同时为低</b>时升上去成 <b>1</b>，其余全画 <b>0</b>！
+        </div>
+      </div>
+
+      <!-- Rule 5 -->
+      <div class="card" id="r5">
+        <div class="card-head">
+          <h2 class="card-title">⑤ 反演规则 & 对偶规则（两套替换表）</h2>
+          <span class="tag tag-ok">第一梯队 · 必考</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>操作项</th><th>反演规则（求非函数 <span class="ov">L</span>）</th><th>对偶规则（求对偶函数 L*）</th></tr>
+            <tr><td>运算符号</td><td><b>· ↔ +</b> 互换</td><td><b>· ↔ +</b> 互换</td></tr>
+            <tr><td>常量</td><td><b>0 ↔ 1</b> 互换</td><td><b>0 ↔ 1</b> 互换</td></tr>
+            <tr><td>单个变量</td><td><b>原变量 ↔ 反变量</b>（A ↔ <span class="ov">A</span>）</td><td><b>保持不变！</b></td></tr>
+            <tr><td>多变量长非号</td><td><b>保持不动！</b></td><td><b>保持不动！</b></td></tr>
+            <tr><td>运算顺序</td><td colspan="2"><b>原式先算乘(·)后算加(+)，换完后给原来的乘积项加括号！</b></td></tr>
+          </table>
+        </div>
+        <div class="warn-box">
+          ⚠️ <b>2 个超级易错坑</b>：<br>
+          1. <b>漏括号</b>：如 <span class="math">A·B + C</span> 求对偶是 <span class="math">(A + B)·C</span>，绝不能写成 <span class="math">A + B·C</span>！<br>
+          2. <b>题目若要求“用与—或形式表示”</b>：套完规则后一定要用摩根律拆长非号、把括号乘开化简成“乘积项相加”！
+        </div>
+      </div>
+
+      <!-- Rule 6 -->
+      <div class="card" id="r6">
+        <div class="card-head">
+          <h2 class="card-title">⑥ 逻辑门符号速查（特异性 vs 矩形）+ CMOS 秒杀</h2>
+          <span class="tag tag-blue">第二梯队 · 识图关键</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:13.5px;color:#475569;">大纲第 6 条明确要求：<b>用特异性符号或矩形符号绘制逻辑图</b>！下面 7 个门看 2 分钟就能认全：</p>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>逻辑门</th><th>特异性符号（美标）</th><th>矩形符号（国标）</th><th>表达式</th><th>1句话口诀</th></tr>
+            <tr>
+              <td><b>与门 AND</b><br><small>74LS08</small></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><path d="M20 5 H38 A12 12 0 0 1 38 29 H20 Z" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="50" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><rect x="20" y="4" width="32" height="26" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><text x="36" y="22" font-size="14" font-weight="700" text-anchor="middle">&amp;</text><line x1="52" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td class="math">A·B</td>
+              <td>有0出0，全1出1</td>
+            </tr>
+            <tr>
+              <td><b>或门 OR</b><br><small>74LS32</small></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="22" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="22" y2="24" stroke="#0f172a" stroke-width="1.8"/><path d="M18 5 Q26 17 18 29 H34 Q48 29 53 17 Q48 5 34 5 Z" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="53" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><rect x="20" y="4" width="32" height="26" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><text x="36" y="22" font-size="13" font-weight="700" text-anchor="middle">≥1</text><line x1="52" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td class="math">A+B</td>
+              <td>有1出1，全0出0</td>
+            </tr>
+            <tr>
+              <td><b>非门 NOT</b><br><small>74LS04</small></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="17" x2="20" y2="17" stroke="#0f172a" stroke-width="1.8"/><polygon points="20,6 20,28 45,17" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><circle cx="49" cy="17" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="53" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="17" x2="20" y2="17" stroke="#0f172a" stroke-width="1.8"/><rect x="20" y="4" width="28" height="26" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><text x="34" y="22" font-size="14" font-weight="700" text-anchor="middle">1</text><circle cx="52" cy="17" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="56" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td class="math"><span class="ov">A</span></td>
+              <td>0变1，1变0</td>
+            </tr>
+            <tr style="background:#fff7ed;">
+              <td><b>★ 与非门 NAND</b><br><small>74LS00</small></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><path d="M20 5 H36 A12 12 0 0 1 36 29 H20 Z" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><circle cx="51.5" cy="17" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="55" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><rect x="20" y="4" width="28" height="26" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><text x="34" y="22" font-size="14" font-weight="700" text-anchor="middle">&amp;</text><circle cx="52" cy="17" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="56" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td class="math"><span class="bar">A·B</span></td>
+              <td><b>有0出1，全1出0</b></td>
+            </tr>
+            <tr>
+              <td><b>或非门 NOR</b><br><small>74LS02</small></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="22" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="22" y2="24" stroke="#0f172a" stroke-width="1.8"/><path d="M18 5 Q26 17 18 29 H33 Q45 29 50 17 Q45 5 33 5 Z" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><circle cx="53.5" cy="17" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="57" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><rect x="20" y="4" width="28" height="26" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><text x="34" y="22" font-size="13" font-weight="700" text-anchor="middle">≥1</text><circle cx="52" cy="17" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="56" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td class="math"><span class="bar">A+B</span></td>
+              <td><b>全0出1，有1出0</b></td>
+            </tr>
+            <tr>
+              <td><b>异或门 XOR</b><br><small>74LS86</small></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><path d="M16 5 Q24 17 16 29" fill="none" stroke="#0f172a" stroke-width="1.8"/><path d="M21 5 Q29 17 21 29 H36 Q48 29 53 17 Q48 5 36 5 Z" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="53" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><rect x="20" y="4" width="32" height="26" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><text x="36" y="22" font-size="13" font-weight="700" text-anchor="middle">=1</text><line x1="52" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td class="math">A⊕B</td>
+              <td>相异出1，相同出0</td>
+            </tr>
+            <tr>
+              <td><b>同或门 XNOR</b></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><path d="M16 5 Q24 17 16 29" fill="none" stroke="#0f172a" stroke-width="1.8"/><path d="M21 5 Q29 17 21 29 H34 Q45 29 50 17 Q45 5 34 5 Z" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><circle cx="53.5" cy="17" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="57" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td><svg width="78" height="34" viewBox="0 0 78 34"><line x1="2" y1="10" x2="20" y2="10" stroke="#0f172a" stroke-width="1.8"/><line x1="2" y1="24" x2="20" y2="24" stroke="#0f172a" stroke-width="1.8"/><rect x="20" y="4" width="28" height="26" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><text x="34" y="22" font-size="13" font-weight="700" text-anchor="middle">=1</text><circle cx="52" cy="17" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><line x1="56" y1="17" x2="74" y2="17" stroke="#0f172a" stroke-width="1.8"/></svg></td>
+              <td class="math">A⊙B</td>
+              <td>相同出1，相异出0</td>
+            </tr>
+          </table>
+        </div>
+        <div class="tip-box">
+          <b>⚡ CMOS 门电路（原题 17）10 秒秒杀法：</b><br>
+          完全不用看上半边！<b>只看下半边（接地的 NMOS）</b>：<br>
+          <b>串联写成乘(·)，并联写成加(+)，最后整体顶上加一根大非号！</b><br>
+          例：左下 A、B 串联(AB)，右下 C、D 串联(CD)，两支路并联(AB+CD) → 加大非号 → <span class="math"><span class="bar">AB + CD</span></span>！
+        </div>
+      </div>
+
+      <!-- Rule 7 -->
+      <div class="card" id="r7">
+        <div class="card-head">
+          <h2 class="card-title">⑦ 卡诺图化简 + 最小项/最大项 + 全与非变换</h2>
+          <span class="tag tag-hot">核心高分大题</span>
+        </div>
+        <div class="step-box">
+          <b>1. 最小项 ↔ 最大项（10 秒送分）：</b><br>
+          • 3 变量全集 <span class="mono">{0..7}</span>，4 变量全集 <span class="mono">{0..15}</span>；<br>
+          • <b>最大项编号 = 全集里没出现的编号！</b> 例：<span class="mono">Σm(1,2,5,6) = ΠM(0,3,4,7,8,9,10,11,12,13,14,15)</span>。<br><br>
+          <b>2. 卡诺图 4 条死规律（照做必对）：</b><br>
+          ① 行和列编号永远是 <b>格雷码 <span class="mono">00, 01, 11, 10</span></b>（第 3 格和第 4 格要对调！）；<br>
+          ② 圈内 1 的个数只能是 <b>1、2、4、8、16</b>（绝对不能圈 3 个或 6 个！）；<br>
+          ③ <b>能圈大绝不圈小</b>（圈 8 消 3 个变量，圈 4 消 2 个，圈 2 消 1 个）；<b>上下边、左右边、四个角可以卷在一起圈！</b><br>
+          ④ 读结果：圈里<b>谁从 0 变 1 就把谁删掉</b>，只保留一直不变的变量（恒 1 写原变量，恒 0 写反变量）！<br><br>
+          <b>3. 变换成“与非—与非”表达式（指定芯片 74LS00 必考）：</b><br>
+          套死公式：<b>给最简与—或式头顶加两根非号，用摩根律拆下面那根！</b><br>
+          例：<span class="math">L = AB + CD = <span class="bar2"><span class="bar">AB + CD</span></span> = <span class="bar2"><span class="bar">AB</span> · <span class="bar">CD</span></span></span> → 画图就是把原来的<b>所有与门 + 最后的或门全部换成与非门</b>！<br>
+          <small>💡 小技巧：如果芯片只有 74LS00（与非门）没有非门，把一个与非门的两输入端并在一起就是非门！</small>
+        </div>
+      </div>
+
+      <!-- Rule 8 -->
+      <div class="card" id="r8">
+        <div class="card-head">
+          <h2 class="card-title">⑧ 组合逻辑分析 & 设计 4 步保底模板</h2>
+          <span class="tag tag-hot">压轴大题 · 稳拿步骤分</span>
+        </div>
+        <div class="step-box">
+          <b>A. 组合逻辑分析（原题 20，给图问作用）固定 4 步：</b><br>
+          ① <b>由图写表达式</b>（从左到右一级级写）；<br>
+          ② <b>化简表达式</b>（能化简就化简，异或式直接留着）；<br>
+          ③ <b>列真值表</b>（3 变量 8 行：000～111，代入算输出）；<br>
+          ④ <b>一句话写功能</b>（常见功能词：奇/偶校验电路、多数表决器、一致电路、半加器/全加器、数值比较器）。<br><br>
+          <b>B. 组合逻辑设计（原题 21，给场景画图）固定 4 步：</b><br>
+          ① <b>逻辑抽象</b>：写“设输入 A、B、C…（1表示同意/高/发生，0表示…）；输出 L（1表示通过/报警，0表示…）”；<br>
+          ② <b>列真值表</b>：按 0000～1111 逐行按题意填 0/1；<br>
+          ③ <b>画卡诺图化简</b>：把真值表里所有 1 填进格雷码卡诺图，画大圈写出最简与—或式；<br>
+          ④ <b>画逻辑图</b>：按最简式画与门+或门（若指定用与非门，再套一步双重否定换全与非门）。
+        </div>
+        <div class="tip-box">
+          <b>🛡️ 考场保底秘籍：</b>就算最后化简卡住了，只要按上面把 <b>① 逻辑抽象 + ② 真值表 + ③ 卡诺图格子画出来</b>，10 分大题照样能稳稳拿到 <b>6～7 分步骤分</b>！千万别空着！
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 21道原题精讲 ==================== -->
+    <div id="panelOrig" class="hidden">
+      <div class="banner">
+        <strong>📝 老师复习题 1～21 题全量原图 + 高清 SVG 答案图解</strong>（每题均已用程序验算 100% 准确）。<br>
+        点顶部 <b>「👀 遮住答案自己试」</b> 可随时进入考前自测模式！
+      </div>
+      <div id="origList"></div>
+    </div>
+
+    <!-- ==================== TAB 3: 无限换数实战训练器 ==================== -->
+    <div id="panelLab" class="hidden">
+      <div class="banner">
+        <strong>🎲 专治“老师改数据”！</strong>下面 8 个模块严格对应考试 8 大能力范围。点 <b>「换一组新数据」</b> 无限出题，每题都有<b>即时核对 + 傻瓜分步推导</b>。<br>
+        目标：今晚把每个模块练对 <b>2～3 题</b>，进度条拉满直接稳过！
+        <div class="prog-bar"><div class="prog-fill" id="labProgFill" style="width:0%"></div></div>
+        <div style="font-size:12px;font-weight:700;color:#475569;" id="labProgText">今晚通关进度：0 / 8 模块已达标（每模块做对 ≥2 题点亮 ✅）</div>
+      </div>
+
+      <div class="drill-grid" id="drillGrid"></div>
+      <div class="trainer-stage" id="trainerStage"></div>
+    </div>
+  </div>
+
+  <button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回顶部">↑</button>
+
+<script>
+/* ===================== GLOBAL TABS ===================== */
+let curTab = 'cram';
+function switchTab(t) {
+  curTab = t;
+  ['cram','orig','lab'].forEach(k => {
+    document.getElementById('panel' + k[0].toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== t);
+    document.getElementById('tabBtn' + k[0].toUpperCase() + k.slice(1)).classList.toggle('active', k === t);
+  });
+  document.getElementById('jumpCram').classList.toggle('hidden', t !== 'cram');
+  document.getElementById('jumpOrig').classList.toggle('hidden', t !== 'orig');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+let hideMode = false;
+function toggleHideAnswers() {
+  hideMode = !hideMode;
+  document.getElementById('origList').classList.toggle('hide-answers', hideMode);
+  const btn = document.getElementById('btnToggleHide');
+  btn.textContent = hideMode ? '✅ 显示全部答案' : '👀 遮住答案自己试';
+  btn.classList.toggle('active', hideMode);
+  if (!hideMode) document.querySelectorAll('.q-sol.revealed').forEach(el => el.classList.remove('revealed'));
+}
+
+/* ===================== SVG HELPERS (WAVEFORMS & K-MAPS) ===================== */
+function makeReadWaveSVG(bits) {
+  // 8 clock pulses 0..7 + data wave
+  const w = 520, h = 128, x0 = 52, step = 54;
+  let cpPath = `M ${x0-16} 44 H ${x0}`;
+  let labels = '';
+  let dash = '';
+  for (let i = 0; i < 8; i++) {
+    const x = x0 + i * step;
+    cpPath += ` V 16 H ${x+28} V 44 H ${x+step}`;
+    labels += `<text x="${x+14}" y="35" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">${i}</text>`;
+    if (i > 0) dash += `<line x1="${x}" y1="44" x2="${x}" y2="112" stroke="#cbd5e1" stroke-dasharray="4,3" stroke-width="1.2"/>`;
+  }
+  let dPath = '';
+  for (let i = 0; i < 8; i++) {
+    const x = x0 + i * step;
+    const y = bits[i] === '1' ? 72 : 104;
+    if (i === 0) dPath += `M ${x} ${y} H ${x+step}`;
+    else dPath += ` V ${y} H ${x+step}`;
+  }
+  return `<svg width="100%" style="max-width:540px" viewBox="0 0 ${w} ${h}">
+    <text x="10" y="34" font-size="13" font-weight="800" fill="#2563eb">CP</text>
+    <text x="34" y="22" font-size="11" fill="#64748b">1</text>
+    <text x="34" y="46" font-size="11" fill="#64748b">0</text>
+    <text x="34" y="76" font-size="11" fill="#64748b">1</text>
+    <text x="34" y="106" font-size="11" fill="#64748b">0</text>
+    ${dash}
+    <path d="${cpPath}" fill="none" stroke="#334155" stroke-width="2"/>
+    ${labels}
+    <path d="${dPath}" fill="none" stroke="#ea580c" stroke-width="2.6"/>
+    <text x="${x0+18}" y="122" font-size="11" font-weight="800" fill="#0f172a">MSB(高位)</text>
+    <text x="${x0+7*step+6}" y="122" font-size="11" font-weight="800" fill="#0f172a">LSB(低位)</text>
+  </svg>`;
+}
+
+function makeGateWaveSVG(segA, segB, outs) {
+  // outs: [{label, color, vals}]
+  const n = segA.length, x0 = 54, step = 46, w = x0 + n * step + 18;
+  const rows = [
+    { label: 'A', color: '#0f172a', vals: segA },
+    { label: 'B', color: '#2563eb', vals: segB },
+    ...outs
+  ];
+  const rowH = 44, h = rows.length * rowH + 18;
+  let grid = '';
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + i * step;
+    grid += `<line x1="${x}" y1="8" x2="${x}" y2="${h-8}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>`;
+    if (i < n) grid += `<text x="${x+step/2}" y="14" font-size="10" fill="#94a3b8" text-anchor="middle">t${i+1}</text>`;
+  }
+  let paths = '';
+  rows.forEach((r, ri) => {
+    const yHi = 24 + ri * rowH;
+    const yLo = yHi + 22;
+    let p = '';
+    r.vals.forEach((v, i) => {
+      const x = x0 + i * step, y = v ? yHi : yLo;
+      p += (i === 0 ? `M ${x} ${y}` : ` V ${y}`) + ` H ${x+step}`;
+    });
+    paths += `<text x="8" y="${yLo-5}" font-size="13" font-weight="800" fill="${r.color}">${r.label}</text>
+      <path d="${p}" fill="none" stroke="${r.color}" stroke-width="2.4"/>`;
+  });
+  return `<svg width="100%" style="max-width:${w}px" viewBox="0 0 ${w} ${h}">${grid}${paths}</svg>`;
+}
+
+function makeKMap4SVG(onesSet, loops = []) {
+  // 4-var K-map: rows AB = 00,01,11,10; cols CD = 00,01,11,10
+  const gray = [0, 1, 3, 2];
+  const gLbl = ['00', '01', '11', '10'];
+  const x0 = 64, y0 = 44, cell = 46;
+  let s = `<svg width="286" height="248" viewBox="0 0 286 248">
+    <line x1="12" y1="10" x2="${x0}" y2="${y0}" stroke="#475569" stroke-width="1.4"/>
+    <text x="44" y="22" font-size="12" font-weight="800" fill="#1e293b">CD</text>
+    <text x="16" y="38" font-size="12" font-weight="800" fill="#1e293b">AB</text>`;
+  for (let c = 0; c < 4; c++) {
+    s += `<text x="${x0+c*cell+cell/2}" y="${y0-10}" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">${gLbl[c]}</text>`;
+  }
+  for (let r = 0; r < 4; r++) {
+    s += `<text x="${x0-12}" y="${y0+r*cell+cell/2+4}" font-size="12" font-weight="700" text-anchor="end" fill="#334155">${gLbl[r]}</text>`;
+    for (let c = 0; c < 4; c++) {
+      const m = (gray[r] << 2) | gray[c];
+      const is1 = onesSet.has(m);
+      const x = x0 + c * cell, y = y0 + r * cell;
+      s += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${is1 ? '#fef9c3' : '#fff'}" stroke="#64748b" stroke-width="1.2"/>
+        <text x="${x+4}" y="${y+12}" font-size="9" fill="#94a3b8">m${m}</text>
+        <text x="${x+cell/2}" y="${y+cell/2+8}" font-size="17" font-weight="800" text-anchor="middle" fill="${is1 ? '#dc2626' : '#cbd5e1'}">${is1 ? '1' : '0'}</text>`;
+    }
+  }
+  // Draw optional loops: [{r1,c1,r2,c2,color,wrapCols,wrapRows}]
+  loops.forEach((lp, idx) => {
+    const pad = 4 + (idx % 3) * 3;
+    const stroke = lp.color || '#2563eb';
+    if (lp.wrapCols) {
+      // left col 0 + right col 3
+      const y = y0 + lp.r1 * cell + pad, h = (lp.r2 - lp.r1 + 1) * cell - pad * 2;
+      s += `<path d="M ${x0} ${y} H ${x0+cell-pad} V ${y+h} H ${x0}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-dasharray="5,2"/>`;
+      s += `<path d="M ${x0+4*cell} ${y} H ${x0+3*cell+pad} V ${y+h} H ${x0+4*cell}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-dasharray="5,2"/>`;
+    } else if (lp.wrapRows) {
+      const x = x0 + lp.c1 * cell + pad, w = (lp.c2 - lp.c1 + 1) * cell - pad * 2;
+      s += `<path d="M ${x} ${y0} V ${y0+cell-pad} H ${x+w} V ${y0}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-dasharray="5,2"/>`;
+      s += `<path d="M ${x} ${y0+4*cell} V ${y0+3*cell+pad} H ${x+w} V ${y0+4*cell}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-dasharray="5,2"/>`;
+    } else {
+      const x = x0 + lp.c1 * cell + pad, y = y0 + lp.r1 * cell + pad;
+      const w = (lp.c2 - lp.c1 + 1) * cell - pad * 2, h = (lp.r2 - lp.r1 + 1) * cell - pad * 2;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="none" stroke="${stroke}" stroke-width="2.4"/>`;
+    }
+  });
+  return s + `</svg>`;
+}
+
+function makeQ16NandSVG() {
+  return `<svg width="100%" style="max-width:460px" viewBox="0 0 460 190">
+    <!-- Inputs -->
+    <text x="12" y="34" font-size="13" font-weight="800">A</text>
+    <text x="12" y="76" font-size="13" font-weight="800">B</text>
+    <text x="12" y="118" font-size="13" font-weight="800">C</text>
+    <text x="12" y="160" font-size="13" font-weight="800">D</text>
+    <!-- 3 NOT gates -->
+    <line x1="28" y1="30" x2="60" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+    <polygon points="60,20 60,40 82,30" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><circle cx="86" cy="30" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+    <text x="96" y="24" font-size="11" fill="#2563eb" font-weight="700">A'</text>
+    <line x1="28" y1="72" x2="60" y2="72" stroke="#0f172a" stroke-width="1.8"/>
+    <polygon points="60,62 60,82 82,72" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><circle cx="86" cy="72" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+    <text x="96" y="66" font-size="11" fill="#2563eb" font-weight="700">B'</text>
+    <line x1="28" y1="114" x2="60" y2="114" stroke="#0f172a" stroke-width="1.8"/>
+    <polygon points="60,104 60,124 82,114" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><circle cx="86" cy="114" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+    <text x="96" y="108" font-size="11" fill="#2563eb" font-weight="700">C'</text>
+
+    <!-- Simplified NAND-NAND: G1=(B'C')', G2=(A'B'D)', G3=(G1·G2)' -->
+    <!-- Wires to G1 (B', C') -->
+    <line x1="90" y1="72" x2="180" y2="72" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="90" y1="114" x2="148" y2="114" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="148" y1="114" x2="148" y2="88" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="148" y1="88" x2="180" y2="88" stroke="#0f172a" stroke-width="1.8"/>
+    <!-- Wires to G2 (A', B', D) -->
+    <line x1="90" y1="30" x2="128" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="128" y1="30" x2="128" y2="132" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="128" y1="132" x2="180" y2="132" stroke="#0f172a" stroke-width="1.8"/>
+    <circle cx="114" cy="72" r="3" fill="#0f172a"/>
+    <line x1="114" y1="72" x2="114" y2="144" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="114" y1="144" x2="180" y2="144" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="28" y1="156" x2="180" y2="156" stroke="#0f172a" stroke-width="1.8"/>
+
+    <!-- G1 NAND -->
+    <path d="M180 62 H204 A18 18 0 0 1 204 98 H180 Z" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="226" cy="80" r="4" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+    <text x="195" y="84" font-size="11" font-weight="800" fill="#c2410c">&amp;</text>
+    <text x="236" y="72" font-size="11" fill="#0f172a" font-weight="700">(B'C')'</text>
+
+    <!-- G2 NAND -->
+    <path d="M180 124 H204 A20 20 0 0 1 204 164 H180 Z" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="228" cy="144" r="4" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+    <text x="195" y="148" font-size="11" font-weight="800" fill="#c2410c">&amp;</text>
+    <text x="238" y="160" font-size="11" fill="#0f172a" font-weight="700">(A'B'D)'</text>
+
+    <!-- Connect to G3 NAND -->
+    <polyline points="230,80 290,80 290,104 320,104" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+    <polyline points="232,144 290,144 290,120 320,120" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+    <path d="M320 94 H344 A18 18 0 0 1 344 130 H320 Z" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>
+    <circle cx="366" cy="112" r="4" fill="#fff" stroke="#15803d" stroke-width="2"/>
+    <text x="335" y="116" font-size="11" font-weight="800" fill="#15803d">&amp;</text>
+    <line x1="370" y1="112" x2="418" y2="112" stroke="#0f172a" stroke-width="2"/>
+    <text x="424" y="117" font-size="15" font-weight="800" fill="#15803d">L</text>
+  </svg>`;
+}
+
+/* ===================== TAB 2: RENDER 21 ORIGINAL QUESTIONS ===================== */
+const ORIG_DATA = [
+  { n:1, tier:'送分', q:'十进制数 43 对应的二进制数是____，八进制数是____，十六进制数是____。',
+    ans:'二进制：101011　|　八进制：53　|　十六进制：2B',
+    steps:'① 8421凑数：43 = 32 + 8 + 2 + 1 → <b>101011</b>；<br>② 3位一组转八：<code>101 | 011</code> → <b>53</b>；<br>③ 4位一组转十六：<code>0010 | 1011</code> → <b>2B</b>。' },
+  { n:2, tier:'送分', q:'二进制数 1011.0101 转换为八进制数是____，转换为十六进制数是____，转换为十进制数是____。',
+    ans:'八进制：13.24　|　十六进制：B.5　|　十进制：11.3125',
+    steps:'① 以小数点为中心3位分组：<code>001 011 . 010 100</code> → <b>13.24</b>；<br>② 4位分组：<code>1011 . 0101</code> → <b>B.5</b>；<br>③ 按权相加：8+2+1 + 0.25 + 0.0625 = <b>11.3125</b>。' },
+  { n:3, tier:'送分', q:'+1110 的原码是____，反码是____，补码是____。',
+    ans:'原码：01110　|　反码：01110　|　补码：01110（8位写 00001110）',
+    steps:'正数符号位写 0，<b>正数三码完全一样</b>！' },
+  { n:4, tier:'送分', q:'-1110 的原码是____，反码是____，补码是____。',
+    ans:'原码：11110　|　反码：10001　|　补码：10010（8位：10001110 / 11110001 / 11110010）',
+    steps:'① 原码：符号位 1 + 1110 = <b>11110</b>；<br>② 反码：符号位 1 不动，数值取反 = <b>10001</b>；<br>③ 补码：反码 + 1 = <b>10010</b>。' },
+  { n:5, tier:'送分', q:'将十进制数 43 转换为 8421BCD 码是____。',
+    ans:'0100 0011（即 01000011）',
+    steps:'4 → <code>0100</code>，3 → <code>0011</code>，直接拼接！' },
+  { n:6, tier:'送分', q:'10010111 作为 8421BCD 码时，其相应的十进制数是____。',
+    ans:'97',
+    steps:'4位切开：<code>1001</code>(8+1=9) | <code>0111</code>(4+2+1=7) → <b>97</b>。' },
+  { n:7, tier:'送分', q:'将二进制数 101101 转为格雷码是____。',
+    ans:'111011',
+    steps:'最高位照抄 1；相邻异或：1⊕0=1，0⊕1=1，1⊕1=0，1⊕0=1，0⊕1=1 → <b>111011</b>。' },
+  { n:8, tier:'送分', q:'将 Gray 码 10110 转为二进制数是____。',
+    ans:'11011',
+    steps:'最高位照抄 1；用算出的前一位异或下一格雷位：1⊕0=1，1⊕1=0，0⊕1=1，1⊕0=1 → <b>11011</b>。' },
+  { n:9, tier:'送分', q:'根据下图所示数字波形，写出它所表示的二进制数____。',
+    img:'./img_digital-electronics_q09_wave.jpg',
+    ans:'00101100',
+    steps:'对准时钟脉冲 0～7 正下方读取高低电平（高=1、低=0，MSB在左）：<br>脉冲0=<b>0</b>，脉冲1=<b>0</b>（上升沿在脉冲1结束后！），脉冲2=<b>1</b>，脉冲3=<b>0</b>，脉冲4=<b>1</b>，脉冲5=<b>1</b>，脉冲6=<b>0</b>，脉冲7=<b>0</b> → <b>00101100</b>。' },
+  { n:10, tier:'送分', q:'逻辑函数有四种表示方法，它们分别是____、____、____和____。',
+    ans:'真值表、逻辑表达式、逻辑图、卡诺图（或波形图）',
+    steps:'死记这 4 个词，填空白送 4 分！' },
+  { n:11, tier:'送分', q:'根据下图所示逻辑图，写出 L 的逻辑函数表达式____。（不要求化简）',
+    img:'./img_digital-electronics_q11_logic.jpg',
+    ans:'<span class="math">L = <span class="bar">AB</span> ⊙ <span class="bar">A + B + C</span></span>',
+    steps:'① 左上与非门 → <span class="bar">AB</span>；② 左下或门 → B+C；③ 中间或非门 → <span class="bar">A+B+C</span>；④ 右侧同或门（双弧线+圆圈）→ 两输入同或！' },
+  { n:12, tier:'必考', q:'用反演规则和对偶规则，写出下列函数的非函数和对偶函数，用与—或形式表示。',
+    img:'./img_digital-electronics_q12_expr.png',
+    ans:'非函数：<span class="math"><span class="ov">L</span> = <span class="ov">A</span>B<span class="ov">C</span> + A<span class="ov">D</span> + B<span class="ov">D</span></span><br>对偶函数：<span class="math">L* = A<span class="ov">B</span>C + <span class="ov">A</span>D + <span class="ov">B</span>D</span>',
+    steps:'原式：<span class="math">L = <span class="ov">A</span>·<span class="ov">B</span> + <span class="bar"><span class="ov">A</span>·B·<span class="ov">C</span></span>·D</span><br><b>① 反演求 <span class="ov">L</span></b>（换 ·↔+、单变量取反、长非号不动、加括号）：<br><span class="math"><span class="ov">L</span> = (A+B)(<span class="bar">A+<span class="ov">B</span>+C</span> + <span class="ov">D</span>) = (A+B)(<span class="ov">A</span>B<span class="ov">C</span> + <span class="ov">D</span>) = <span class="ov">A</span>B<span class="ov">C</span> + A<span class="ov">D</span> + B<span class="ov">D</span></span>。<br><b>② 对偶求 L*</b>（只换 ·↔+、变量和长非号全不动、加括号）：<br><span class="math">L* = (<span class="ov">A</span>+<span class="ov">B</span>)(<span class="bar"><span class="ov">A</span>+B+<span class="ov">C</span></span> + D) = (<span class="ov">A</span>+<span class="ov">B</span>)(A<span class="ov">B</span>C + D) = A<span class="ov">B</span>C + <span class="ov">A</span>D + <span class="ov">B</span>D</span>。' },
+  { n:13, tier:'必考', q:'已知输入信号 A、B 的波形，画出与非门 L1 和或非门 L2 输出的波形。',
+    img:'./img_digital-electronics_q13_wave.png',
+    ans:'L1（与非）：仅 A、B 同为高时变 0；L2（或非）：仅 A、B 同为低时变 1（见下方对齐答案波形图）',
+    extraSvg: () => makeGateWaveSVG([0,0,1,1,0,0,1,1,0], [0,1,1,0,0,1,1,0,0], [
+      { label:'L1(与非)', color:'#ea580c', vals:[1,1,0,1,1,1,0,1,1] },
+      { label:'L2(或非)', color:'#15803d', vals:[1,0,0,0,1,0,0,0,1] }
+    ]),
+    steps:'按每次跳变切 9 拍，逐拍套“与非有0出1全1出0，或非全0出1有1出0”即可！' },
+  { n:14, tier:'大题', q:'用代数法将下式化简成最简的与—或表达式。',
+    img:'./img_digital-electronics_q14_expr.png',
+    ans:'<span class="math">L = <span class="ov">A</span>B</span>',
+    steps:'① <span class="math"><span class="bar"><span class="ov">A</span>+B</span> = A<span class="ov">B</span></span>；② <span class="math"><span class="bar">A+B</span> = <span class="ov">A</span><span class="ov">B</span></span>；<br>③ <span class="math"><span class="bar"><span class="ov">A</span>B</span>·<span class="bar">A<span class="ov">B</span></span> = (A+<span class="ov">B</span>)(<span class="ov">A</span>+B) = AB + <span class="ov">A</span><span class="ov">B</span></span>；<br>④ 最外层大非号里面相加：<span class="math">A<span class="ov">B</span> + <span class="ov">A</span><span class="ov">B</span> + AB + <span class="ov">A</span><span class="ov">B</span> = A + <span class="ov">A</span><span class="ov">B</span> = A + <span class="ov">B</span></span>；<br>⑤ 加最外层大非号：<span class="math"><span class="bar">A + <span class="ov">B</span></span> = <b><span class="ov">A</span>B</b></span>。' },
+  { n:15, tier:'大题', q:'用卡诺图化简下式，写出最简与—或表达式。',
+    img:'./img_digital-electronics_q15_expr.png',
+    ans:'<span class="math">L = A<span class="ov">B</span> + A<span class="ov">C</span> + A<span class="ov">D</span></span>',
+    extraSvg: () => makeKMap4SVG(new Set([8,9,10,11,12,13,14]), [
+      { r1:3, c1:0, r2:3, c2:3, color:'#2563eb' },
+      { r1:2, c1:0, r2:3, c2:1, color:'#ea580c' },
+      { r1:2, c1:0, r2:3, c2:3, color:'#15803d', wrapCols:true }
+    ]),
+    steps:'共填入 7 个 1（m8～m14），画 3 个 4 格大圈：<br>• 蓝圈（AB=10 整行）→ <b>A<span class="ov">B</span></b>；<br>• 橙圈（左半边 A=1,C=0）→ <b>A<span class="ov">C</span></b>；<br>• 绿虚线圈（左右卷绕 A=1,D=0）→ <b>A<span class="ov">D</span></b>。' },
+  { n:16, tier:'大题', q:'写出下图电路的逻辑表达式，转换成与非—与非表达式，并画出仅用非门和与非门实现的逻辑图。',
+    img:'./img_digital-electronics_q16_logic.jpg',
+    ans:'原式：<span class="math">L = <span class="ov">A</span><span class="ov">B</span><span class="ov">C</span> + A<span class="ov">B</span><span class="ov">C</span> + <span class="ov">A</span><span class="ov">B</span>D</span>（化简：<span class="math">L = <span class="ov">B</span><span class="ov">C</span> + <span class="ov">A</span><span class="ov">B</span>D</span>）<br>与非—与非：<span class="math">L = <span class="bar2"><span class="bar"><span class="ov">B</span><span class="ov">C</span></span> · <span class="bar"><span class="ov">A</span><span class="ov">B</span>D</span></span></span>（或直接3门换全与非：<span class="math"><span class="bar2"><span class="bar"><span class="ov">A</span><span class="ov">B</span><span class="ov">C</span></span> · <span class="bar">A<span class="ov">B</span><span class="ov">C</span></span> · <span class="bar"><span class="ov">A</span><span class="ov">B</span>D</span></span></span>）',
+    extraSvg: makeQ16NandSVG,
+    steps:'① 3个三输入与门依次为 <span class="ov">A</span><span class="ov">B</span><span class="ov">C</span>、A<span class="ov">B</span><span class="ov">C</span>、<span class="ov">A</span><span class="ov">B</span>D；合并前两项得 <span class="ov">B</span><span class="ov">C</span> + <span class="ov">A</span><span class="ov">B</span>D；<br>② 头顶加双非号拆下层得全与非式；<br>③ 上方 SVG 为化简后仅用非门+与非门的逻辑图（不化简时直接把原图3与门+1或门全加圆圈变与非门也对）。' },
+  { n:17, tier:'秒杀', q:'分析下图所示 CMOS 电路，写出 L 的逻辑表达式。',
+    img:'./img_digital-electronics_q17_cmos.jpg',
+    ans:'<span class="math">L = <span class="bar">AB + CD</span></span>（与或非门）',
+    steps:'【只看下半边 NMOS 秒杀】左下 A、B 串联 → AB；右下 C、D 串联 → CD；两支路并联 → AB+CD；整体顶上加非号 → <b><span class="bar">AB + CD</span></b>！' },
+  { n:18, tier:'必考', q:'将以下表达式化成最小项表达式。',
+    img:'./img_digital-electronics_q18_expr.png',
+    ans:'<span class="math">L(A,B,C) = <span class="ov">A</span>BC + A<span class="ov">B</span>C + AB<span class="ov">C</span> + ABC = Σm(3, 5, 6, 7)</span>',
+    steps:'① 拆外层大非号：<span class="math">L = <span class="bar">AB + <span class="ov">A</span><span class="ov">B</span> + <span class="ov">C</span></span> + AB</span>；<br>② 拆内层：<span class="math">(<span class="ov">A</span>+<span class="ov">B</span>)(A+B)C + AB = <span class="ov">A</span>BC + A<span class="ov">B</span>C + AB(C+<span class="ov">C</span>)</span>；<br>③ 编号：011(3)、101(5)、110(6)、111(7) → <b>Σm(3, 5, 6, 7)</b>。' },
+  { n:19, tier:'送分', q:'已知函数的最小项表达式 L(A,B,C,D) = Σm(1, 2, 5, 6)，画出卡诺图，写出最大项表达式。',
+    ans:'<span class="math">L(A,B,C,D) = ΠM(0, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15)</span>',
+    extraSvg: () => makeKMap4SVG(new Set([1,2,5,6]), [
+      { r1:0, c1:1, r2:1, c2:1, color:'#2563eb' },
+      { r1:0, c1:3, r2:1, c2:3, color:'#ea580c' }
+    ]),
+    steps:'① 最大项 = 全集 0～15 扣掉 1,2,5,6 → <b>ΠM(0,3,4,7,8,9,10,11,12,13,14,15)</b>；<br>② 如需顺手化简：蓝圈 <span class="ov">A</span><span class="ov">C</span>D + 橙圈 <span class="ov">A</span>C<span class="ov">D</span>。' },
+  { n:20, tier:'大题', q:'分析如图所示逻辑电路的功能。',
+    img:'./img_digital-electronics_q20_xor.png',
+    ans:'表达式：<span class="math">L = A ⊕ B ⊕ C</span><br>功能：<b>3 位奇校验电路（3 输入异或电路 / 1 位全加器的“和”电路）</b>——输入含奇数个 1 时 L=1，偶数个 1 时 L=0。',
+    steps:'① Z = A⊕B，L = Z⊕C = A⊕B⊕C；<br>② 真值表（000~111）：m1(001)、m2(010)、m4(100)、m7(111) 输出 1，其余 4 行为 0；<br>③ 结论：输入中 1 的个数为奇数时输出 1，为偶数时输出 0。' },
+  { n:21, tier:'压轴', q:'某董事会有一位董事长和三位董事表决，满足“3人或以上同意”或“2人同意且其中1人是董事长”时通过。设计表决电路（逻辑抽象、真值表、卡诺图化简、画逻辑图）。',
+    ans:'最简表达式：<span class="math">L = AB + AC + AD + BCD</span>',
+    extraSvg: () => makeKMap4SVG(new Set([7,9,10,11,12,13,14,15]), [
+      { r1:2, c1:0, r2:2, c2:3, color:'#2563eb' },
+      { r1:2, c1:2, r2:3, c2:3, color:'#ea580c' },
+      { r1:2, c1:1, r2:3, c2:2, color:'#15803d' },
+      { r1:1, c1:2, r2:2, c2:2, color:'#9333ea' }
+    ]),
+    steps:'① <b>逻辑抽象</b>：设 A=董事长，B/C/D=3位董事（1同意/0不同意）；L=决议结果（1通过/0不通过）；<br>② <b>真值表</b>：A=0 时仅 0111(m7)=1；A=1 时除 1000(m8) 外 m9～m15 全为 1；<br>③ <b>卡诺图 4 圈</b>：蓝(AB) + 橙(AC) + 绿(AD) + 紫(BCD) → <b>L = AB + AC + AD + BCD</b>；<br>④ <b>逻辑图</b>：3个2输入与门 + 1个3输入与门 → 汇入1个4输入或门输出 L。' }
+];
+
+function renderOrigList() {
+  const box = document.getElementById('origList');
+  box.innerHTML = ORIG_DATA.map(d => {
+    const tagCls = d.tier === '送分' || d.tier === '秒杀' ? 'tag-ok' : (d.tier === '压轴' || d.tier === '大题' ? 'tag-hot' : 'tag-blue');
+    const imgHtml = d.img ? `<img class="q-img" src="${d.img}" alt="原题${d.n}配图" loading="lazy"/>` : '';
+    const svgHtml = d.extraSvg ? `<div class="svg-box">${d.extraSvg()}</div>` : '';
+    return `<div class="card" id="oq${d.n}">
+      <div class="card-head">
+        <h3 class="card-title">原题 #${d.n}</h3>
+        <span class="tag ${tagCls}">${d.tier}</span>
+      </div>
+      <div style="font-weight:700;font-size:15px;">${d.q}</div>
+      ${imgHtml}
+      <button class="btn btn-soft reveal-btn" onclick="this.nextElementSibling.classList.toggle('revealed')">👁 展开答案与步骤</button>
+      <div class="q-sol">
+        <div class="ans-box"><div class="ans-lbl">✅ 标准答案</div><div class="ans-val">${d.ans}</div></div>
+        ${svgHtml}
+        <div class="step-box"><b>保姆级步骤：</b><br>${d.steps}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ===================== TAB 3: INFINITE VARIATION TRAINER ===================== */
+const DRILLS = [
+  { id:'base', title:'① 进制转换', sub:'整数+小数互转' },
+  { id:'comp', title:'② 原反补码', sub:'正负数秒杀' },
+  { id:'code', title:'③ BCD & 格雷', sub:'8421与Gray互转' },
+  { id:'wave', title:'④ 波形读二进制', sub:'动态SVG时钟波形' },
+  { id:'gwave', title:'⑤ 门输出波形', sub:'与非/或非/异或' },
+  { id:'dual', title:'⑥ 反演 & 对偶', sub:'括号与长非号' },
+  { id:'kmap', title:'⑦ 最小/大项&卡诺图', sub:'自动画图圈组' },
+  { id:'design', title:'⑧ 组合分析/设计', sub:'8大高频换皮场景' }
+];
+
+const PROG_KEY = 'de_lab_progress_v1';
+let labProg = {};
+try { labProg = JSON.parse(localStorage.getItem(PROG_KEY) || '{}'); } catch(e) { labProg = {}; }
+function saveProg() { try { localStorage.setItem(PROG_KEY, JSON.stringify(labProg)); } catch(e) {} updateProgUI(); }
+function recordPass(id) { labProg[id] = (labProg[id] || 0) + 1; saveProg(); }
+
+function updateProgUI() {
+  let done = 0;
+  DRILLS.forEach(d => { if ((labProg[d.id] || 0) >= 2) done++; });
+  document.getElementById('labProgFill').style.width = `${Math.round(done / DRILLS.length * 100)}%`;
+  document.getElementById('labProgText').textContent = `今晚通关进度：${done} / ${DRILLS.length} 模块已达标（每模块做对 ≥2 题点亮 ✅）`;
+  renderDrillGrid();
+}
+
+let curDrill = 'base';
+let curProblem = null;
+
+function renderDrillGrid() {
+  document.getElementById('drillGrid').innerHTML = DRILLS.map(d => {
+    const cnt = labProg[d.id] || 0;
+    const okBadge = cnt >= 2 ? `<span class="dc-ok">✅ ${cnt}</span>` : (cnt > 0 ? `<span class="dc-ok" style="color:#ea580c">${cnt}/2</span>` : '');
+    return `<button class="drill-chip ${d.id===curDrill?'active':''}" onclick="selectDrill('${d.id}')">
+      ${okBadge}
+      <span class="dc-t">${d.title}</span>
+      <span class="dc-s">${d.sub}</span>
+    </button>`;
+  }).join('');
+}
+
+function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function norm(s) { return (s || '').trim().toUpperCase().replace(/\s+/g, ''); }
+
+/* --- Generators --- */
+function genBase() {
+  if (Math.random() < 0.55) {
+    const n = randInt(19, 125);
+    const b = n.toString(2), o = n.toString(8), h = n.toString(16).toUpperCase();
+    const pows = [];
+    for (let k = 7; k >= 0; k--) if ((n >> k) & 1) pows.push(1 << k);
+    return {
+      prompt: `将十进制数 <span class="mono" style="color:#ea580c">${n}</span> 分别转换为二进制、八进制和十六进制：`,
+      fields: [
+        { label: '二进制（不含前缀）', ans: b, ph: '例如 101011' },
+        { label: '八进制', ans: o, ph: '例如 53' },
+        { label: '十六进制（大写字母）', ans: h, ph: '例如 2B' }
+      ],
+      explain: `① 8421凑数：${n} = ${pows.join(' + ')} → 二进制 <b>${b}</b>；<br>② 从右3位分组 → 八进制 <b>${o}</b>；<br>③ 从右4位分组 → 十六进制 <b>${h}</b>。`
+    };
+  } else {
+    const intPart = randInt(5, 15);
+    const fracBits = pick(['0101','1010','0110','1100','0011','1001','1110','0111']);
+    const bStr = intPart.toString(2) + '.' + fracBits;
+    // Octal
+    let ib = intPart.toString(2);
+    while (ib.length % 3) ib = '0' + ib;
+    let fb = fracBits;
+    while (fb.length % 3) fb = fb + '0';
+    let oInt = ''; for (let i=0;i<ib.length;i+=3) oInt += parseInt(ib.slice(i,i+3),2);
+    let oFrac = ''; for (let i=0;i<fb.length;i+=3) oFrac += parseInt(fb.slice(i,i+3),2);
+    const octStr = oInt.replace(/^0+(?=\d)/,'') + '.' + oFrac.replace(/0+$/,'');
+    // Hex
+    const hexStr = intPart.toString(16).toUpperCase() + '.' + parseInt(fracBits,2).toString(16).toUpperCase();
+    // Dec
+    let decVal = intPart;
+    for (let i=0;i<4;i++) if (fracBits[i]==='1') decVal += Math.pow(2, -(i+1));
+    const decStr = String(decVal);
+    return {
+      prompt: `将带小数二进制数 <span class="mono" style="color:#ea580c">${bStr}</span> 转换为八进制、十六进制和十进制：`,
+      fields: [
+        { label: '八进制', ans: octStr, ph: '例如 13.24' },
+        { label: '十六进制', ans: hexStr, ph: '例如 B.5' },
+        { label: '十进制', ans: decStr, ph: '例如 11.3125' }
+      ],
+      explain: `以小数点为中心向两边分组：<br>① 3位一组转八：<code>${ib} . ${fb}</code> → <b>${octStr}</b>；<br>② 4位一组转十六：<code>${intPart.toString(2).padStart(4,'0')} . ${fracBits}</code> → <b>${hexStr}</b>；<br>③ 按权相加：整数 ${intPart} + 小数 ${(decVal-intPart).toFixed(4).replace(/0+$/,'')} = <b>${decStr}</b>。`
+    };
+  }
+}
+
+function genComp() {
+  const neg = Math.random() < 0.72;
+  const mag = randInt(3, 15);
+  const magBin = mag.toString(2).padStart(4, '0');
+  const sign = neg ? '-' : '+';
+  const orig = (neg ? '1' : '0') + magBin;
+  const ones = neg ? ('1' + magBin.split('').map(c=>c==='0'?'1':'0').join('')) : orig;
+  const twos = neg ? ('1' + (((~mag & 15) + 1) & 15).toString(2).padStart(4,'0')) : orig;
+  return {
+    prompt: `写出带符号二进制数 <span class="mono" style="color:#ea580c">${sign}${magBin}</span> 的 5 位（含 1 位符号位）原码、反码和补码：`,
+    fields: [
+      { label: '原码（5位）', ans: orig, ph: '例如 11110' },
+      { label: '反码（5位）', ans: ones, ph: '例如 10001' },
+      { label: '补码（5位）', ans: twos, ph: '例如 10010' }
+    ],
+    explain: neg
+      ? `负数符号位为 <b>1</b>：<br>① 原码 = <b>${orig}</b>；<br>② 反码（符号位不动，后面4位取反）= <b>${ones}</b>；<br>③ 补码（反码 + 1，或从右找第一个1及其右不动、左取反）= <b>${twos}</b>。`
+      : `正数符号位为 <b>0</b>，正数三码合一：原码 = 反码 = 补码 = <b>${orig}</b>！`
+  };
+}
+
+function genCode() {
+  const mode = randInt(0, 3);
+  if (mode === 0) {
+    const n = randInt(12, 98);
+    const s = String(n);
+    const bcd = s.split('').map(d => parseInt(d,10).toString(2).padStart(4,'0')).join('');
+    return {
+      prompt: `将十进制数 <span class="mono" style="color:#ea580c">${n}</span> 转换为 8421BCD 码：`,
+      fields: [{ label: '8421BCD 码（8位，空格有无皆可）', ans: bcd, ph: '例如 01000011' }],
+      explain: `按位拆 4 位：${s[0]} → <code>${bcd.slice(0,4)}</code>，${s[1]} → <code>${bcd.slice(4)}</code> → <b>${bcd.slice(0,4)} ${bcd.slice(4)}</b>。`
+    };
+  } else if (mode === 1) {
+    const d1 = randInt(1, 9), d2 = randInt(0, 9);
+    const bcd = d1.toString(2).padStart(4,'0') + d2.toString(2).padStart(4,'0');
+    return {
+      prompt: `将 8421BCD 码 <span class="mono" style="color:#ea580c">${bcd}</span> 转换为十进制数：`,
+      fields: [{ label: '十进制数', ans: `${d1}${d2}`, ph: '例如 97' }],
+      explain: `4位一刀切：<code>${bcd.slice(0,4)}</code> = ${d1}，<code>${bcd.slice(4)}</code> = ${d2} → <b>${d1}${d2}</b>。`
+    };
+  } else if (mode === 2) {
+    const n = randInt(18, 63);
+    const b = n.toString(2);
+    let g = b[0];
+    for (let i=1;i<b.length;i++) g += (Number(b[i-1]) ^ Number(b[i]));
+    return {
+      prompt: `将二进制数 <span class="mono" style="color:#ea580c">${b}</span> 转换为格雷码（Gray 码）：`,
+      fields: [{ label: '格雷码', ans: g, ph: '例如 111011' }],
+      explain: `最高位照抄 <b>${b[0]}</b>，其余各位取相邻异或 → <b>${g}</b>。`
+    };
+  } else {
+    const n = randInt(16, 62);
+    const g = n.toString(2);
+    let b = g[0];
+    for (let i=1;i<g.length;i++) b += (Number(b[i-1]) ^ Number(g[i]));
+    return {
+      prompt: `将格雷码（Gray 码）<span class="mono" style="color:#ea580c">${g}</span> 转换为二进制数：`,
+      fields: [{ label: '二进制数', ans: b, ph: '例如 11011' }],
+      explain: `最高位照抄 <b>${g[0]}</b>，后续每位 = 上一位二进制 ⊕ 当前格雷位 → <b>${b}</b>。`
+    };
+  }
+}
+
+function genWave() {
+  let bits = '';
+  for (let i=0;i<8;i++) bits += Math.random() < 0.5 ? '0' : '1';
+  if (bits === '00000000' || bits === '11111111') bits = '01011010';
+  return {
+    prompt: `根据下方数字波形图（MSB 在左、LSB 在右），写出它表示的 8 位二进制数：`,
+    svg: makeReadWaveSVG(bits),
+    fields: [{ label: '8位二进制数（脉冲0到脉冲7）', ans: bits, ph: '例如 00101100' }],
+    explain: `从脉冲 0 到脉冲 7 逐拍读高低电平（高=1、低=0）：${bits.split('').map((v,i)=>`#${i}=${v}`).join('，')} → <b>${bits}</b>。`
+  };
+}
+
+function genGateWave() {
+  const segA = [], segB = [];
+  for (let i=0;i<7;i++) { segA.push(randInt(0,1)); segB.push(randInt(0,1)); }
+  const gate = pick([
+    { name:'与非门 (NAND)', fn:(a,b)=> (a&b)?0:1, rule:'有0出1，全1出0' },
+    { name:'或非门 (NOR)', fn:(a,b)=> (a|b)?0:1, rule:'全0出1，有1出0' },
+    { name:'异或门 (XOR)', fn:(a,b)=> (a^b), rule:'相异出1，相同出0' }
+  ]);
+  const out = segA.map((a,i) => gate.fn(a, segB[i]));
+  return {
+    prompt: `已知输入波形 A、B（共 7 拍 t1～t7），求经过 <span style="color:#ea580c">${gate.name}</span> 后每一拍的输出电平序列（0/1）：`,
+    svg: makeGateWaveSVG(segA, segB, []),
+    ansSvg: makeGateWaveSVG(segA, segB, [{ label: '输出L', color: '#15803d', vals: out }]),
+    fields: [{ label: '7 拍输出电平（如 1011010）', ans: out.join(''), ph: '输入7位0或1' }],
+    explain: `口诀（${gate.name}）：<b>${gate.rule}</b>。<br>逐拍对比：${segA.map((a,i)=>`t${i+1}(${a},${segB[i]})→<b>${out[i]}</b>`).join('，')}。下方已画出对齐答案波形！`
+  };
+}
+
+function genDual() {
+  const bank = [
+    {
+      expr: 'L = <span class="ov">A</span>·B + C·<span class="ov">D</span>',
+      inv: '(A+B\')(C\'+D) = AC\'+AD+B\'C\'+B\'D',
+      dual: '(A\'+B)(C+D\') = A\'C+A\'D\'+BC+BD\'',
+      invDisp: '<span class="math">(A+<span class="ov">B</span>)(<span class="ov">C</span>+D) = A<span class="ov">C</span> + AD + <span class="ov">B</span><span class="ov">C</span> + <span class="ov">B</span>D</span>',
+      dualDisp: '<span class="math">(<span class="ov">A</span>+B)(C+<span class="ov">D</span>) = <span class="ov">A</span>C + <span class="ov">A</span><span class="ov">D</span> + BC + B<span class="ov">D</span></span>',
+      why: '原式两项乘积相加，换完 ·↔+ 后务必给每个原乘积项加括号！反演把单变量全部取反，对偶保持变量原反不变。'
+    },
+    {
+      expr: 'L = A·<span class="ov">B</span> + <span class="bar">A·C</span>',
+      invDisp: '<span class="math">(<span class="ov">A</span>+B)·<span class="bar"><span class="ov">A</span>+<span class="ov">C</span></span> = (<span class="ov">A</span>+B)·AC = ABC</span>',
+      dualDisp: '<span class="math">(A+<span class="ov">B</span>)·<span class="bar">A+C</span> = (A+<span class="ov">B</span>)·<span class="ov">A</span><span class="ov">C</span> = <span class="ov">A</span><span class="ov">B</span><span class="ov">C</span></span>',
+      why: '长非号 <span class="bar">A·C</span> 本身不动，只换里面的符号！反演后 <span class="bar"><span class="ov">A</span>+<span class="ov">C</span></span>=AC，再展开 (<span class="ov">A</span>+B)AC = ABC；对偶后 <span class="bar">A+C</span>=<span class="ov">A</span><span class="ov">C</span>，展开得 <span class="ov">A</span><span class="ov">B</span><span class="ov">C</span>。'
+    },
+    {
+      expr: 'L = <span class="ov">A</span> + B·<span class="bar">C + <span class="ov">D</span></span>',
+      invDisp: '<span class="math">A·(<span class="ov">B</span> + <span class="bar"><span class="ov">C</span>·D</span>) = A<span class="ov">B</span> + AC + A<span class="ov">D</span></span>',
+      dualDisp: '<span class="math"><span class="ov">A</span>·(B + <span class="bar">C·<span class="ov">D</span></span>) = <span class="ov">A</span>B + <span class="ov">A</span><span class="ov">C</span> + <span class="ov">A</span>D</span>',
+      why: '注意长非号保持不变！反演中 <span class="bar"><span class="ov">C</span>·D</span> = C+<span class="ov">D</span>；对偶中 <span class="bar">C·<span class="ov">D</span></span> = <span class="ov">C</span>+D，最后分配律展开成与—或式。'
+    },
+    {
+      expr: 'L = (A + <span class="ov">B</span>)·C + <span class="ov">D</span>',
+      invDisp: '<span class="math">(<span class="ov">A</span>·B + <span class="ov">C</span>)·D = <span class="ov">A</span>BD + <span class="ov">C</span>D</span>',
+      dualDisp: '<span class="math">(A·<span class="ov">B</span> + C)·<span class="ov">D</span> = A<span class="ov">B</span><span class="ov">D</span> + C<span class="ov">D</span></span>',
+      why: '原式最外层是 [(A+<span class="ov">B</span>)C] + <span class="ov">D</span>，换符号后中括号里变成乘法+加法，再整体乘外面的 D（或 <span class="ov">D</span>）。'
+    },
+    {
+      expr: 'L = A·B + <span class="bar"><span class="ov">A</span>·B·C</span>·D',
+      invDisp: '<span class="math">(<span class="ov">A</span>+<span class="ov">B</span>)(<span class="bar">A+<span class="ov">B</span>+<span class="ov">C</span></span> + <span class="ov">D</span>) = (<span class="ov">A</span>+<span class="ov">B</span>)(<span class="ov">A</span>BC+<span class="ov">D</span>) = <span class="ov">A</span>BC + <span class="ov">A</span><span class="ov">D</span> + <span class="ov">B</span><span class="ov">D</span></span>',
+      dualDisp: '<span class="math">(A+B)(<span class="bar"><span class="ov">A</span>+B+C</span> + D) = (A+B)(A<span class="ov">B</span><span class="ov">C</span>+D) = A<span class="ov">B</span><span class="ov">C</span> + AD + BD</span>',
+      why: '原题 12 的同款变式！核心就是“长非号不动，里面 · 变 +，再用摩根律拆长非号展开”。'
+    }
+  ];
+  const item = pick(bank);
+  return {
+    selfEval: true,
+    prompt: `用反演规则和对偶规则，写出函数 <span class="math" style="color:#ea580c">${item.expr}</span> 的非函数 <span class="ov">L</span> 和对偶函数 L*（化为与—或形式）：`,
+    explain: `<b>✅ 非函数 <span class="ov">L</span>：</b>${item.invDisp}<br><b>✅ 对偶函数 L*：</b>${item.dualDisp}<br><div style="margin-top:6px;color:#475569">${item.why}</div>`
+  };
+}
+
+function genKmap() {
+  const presets = [
+    {
+      ms: [0,1,2,3,8,9,10,11],
+      loops: [{r1:0,c1:0,r2:0,c2:3,color:'#2563eb',wrapRows:true}],
+      sop: '<span class="ov">B</span>',
+      sopPlain: "B'",
+      why: '第1行(AB=00)和第4行(AB=10)上下卷绕合成一个 8 格大圈！A、C、D 都在变，只有 B 恒为 0 → 最简式就是 <b>B\'</b>！'
+    },
+    {
+      ms: [0,2,8,10],
+      loops: [{r1:0,c1:0,r2:0,c2:0,color:'#ea580c'}],
+      sop: '<span class="ov">B</span><span class="ov">D</span>',
+      sopPlain: "B'D'",
+      why: '四角卷绕（m0, m2, m8, m10 四个角逻辑相邻！）合成 4 格圈，恒为 0 的是 B 和 D → <b>B\'D\'</b>！'
+    },
+    {
+      ms: [1,3,5,7,12,13],
+      loops: [{r1:0,c1:1,r2:1,c2:2,color:'#2563eb'},{r1:2,c1:0,r2:2,c2:1,color:'#ea580c'}],
+      sop: '<span class="ov">A</span>D + AB<span class="ov">C</span>',
+      sopPlain: "A'D+ABC'",
+      why: '蓝圈(m1,3,5,7) 4格 → A\'D；橙圈(m12,13) 2格 → ABC\'。'
+    },
+    {
+      ms: [0,1,4,5,10,11,14,15],
+      loops: [{r1:0,c1:0,r2:1,c2:1,color:'#2563eb'},{r1:2,c1:2,r2:3,c2:3,color:'#15803d'}],
+      sop: '<span class="ov">A</span><span class="ov">C</span> + AC',
+      sopPlain: "A'C'+AC",
+      why: '左上 4 格(m0,1,4,5) → A\'C\'；右下 4 格(m10,11,14,15) → AC。'
+    },
+    {
+      ms: [2,3,6,7,8,9,10,11],
+      loops: [{r1:0,c1:2,r2:1,c2:3,color:'#2563eb'},{r1:3,c1:0,r2:3,c2:3,color:'#ea580c'}],
+      sop: '<span class="ov">A</span>C + A<span class="ov">B</span>',
+      sopPlain: "A'C+AB'",
+      why: '右上 4 格(m2,3,6,7) → A\'C；最底行 4 格(m8,9,10,11) → AB\'。'
+    },
+    {
+      ms: [4,5,6,7,12,13,14,15,2,10],
+      loops: [{r1:1,c1:0,r2:2,c2:3,color:'#2563eb'},{r1:0,c1:3,r2:3,c2:3,color:'#15803d'}],
+      sop: 'B + C<span class="ov">D</span>',
+      sopPlain: "B+CD'",
+      why: '中间两行 8 格(B=1) → B；最右列 4 格(CD=10) → CD\'（其中 m6,m14 重复被圈，允许！）。'
+    }
+  ];
+  const p = pick(presets);
+  const ones = new Set(p.ms);
+  const maxs = [];
+  for (let i=0;i<16;i++) if (!ones.has(i)) maxs.push(i);
+  return {
+    selfEval: true,
+    prompt: `已知 <span class="mono" style="color:#ea580c">L(A,B,C,D) = Σm(${p.ms.join(', ')})</span>，请先在草稿纸上写出它的<b>最大项表达式</b>、画卡诺图并写出<b>最简与—或式</b>：`,
+    svg: makeKMap4SVG(ones, []),
+    ansSvg: makeKMap4SVG(ones, p.loops),
+    explain: `<b>✅ 最大项表达式：</b><span class="mono">ΠM(${maxs.join(', ')})</span><br><b>✅ 最简与—或式：</b><span class="math">L = ${p.sop}</span><br><div style="margin-top:4px">${p.why}</div>`
+  };
+}
+
+function genDesign() {
+  const cases = [
+    {
+      t:'【经典变式1 · 3人多数表决器】',
+      q:'A、B、C 三人表决，两人或两人以上同意时决议通过（L=1），否则不通过（L=0）。写出设计 4 步与最简式。',
+      ans:'L = AB + AC + BC',
+      detail:'① 逻辑抽象：A,B,C(1同意/0不同意)，L(1通过/0不通过)；<br>② 真值表：Σm(3, 5, 6, 7)；<br>③ 卡诺图3个2格圈 → <b>L = AB + AC + BC</b>；<br>④ 3个2输入与门 + 1个3输入或门（或全换为与非门）。'
+    },
+    {
+      t:'【经典变式2 · 举重裁判表决器（主裁权重）】',
+      q:'1名主裁判 A 和 2名副裁判 B、C 裁决试举是否成功：必须<b>主裁判同意</b>，且<b>至少有1名副裁判同意</b>才算成功。设计电路。',
+      ans:'L = AB + AC = A(B + C)',
+      detail:'① 逻辑抽象：A=主裁判，B/C=副裁判（1同意/0不同意），L=成功(1)/失败(0)；<br>② 真值表：仅 A=1 且 B,C 不全为 0 → Σm(5, 6, 7)；<br>③ 化简：<b>L = AB + AC</b>（也写作 A(B+C)）；<br>④ 2个2输入与门 + 1个或门（或1个或门接1个与门）。'
+    },
+    {
+      t:'【经典变式3 · 一票否决表决器】',
+      q:'3人表决，A 有一票否决权：只要 A 反对就一定不通过；A 同意时，B、C 至少有1人同意才通过。（与举重裁判逻辑等价！）',
+      ans:'L = AB + AC',
+      detail:'换皮不换骨！A=0 时 L 恒为 0；A=1 时至少需 B 或 C 为 1 → Σm(5, 6, 7) → <b>L = AB + AC</b>。'
+    },
+    {
+      t:'【经典变式4 · 8421BCD 码判“大于等于5”】',
+      q:'输入 1 位 8421BCD 码 ABCD（0000～1001，1010～1111 为无关项 d），当十进制数 ≥ 5 时输出 L=1。',
+      ans:'L = A + BD + BC',
+      detail:'① 最小项：Σm(5,6,7,8,9) + Σd(10,11,12,13,14,15)；<br>② 利用无关项 d 尽量画大圈：A=1 整半边(8格)→A，m5,7,13,15(4格)→BD，m6,7,14,15(4格)→BC；<br>③ 最简式：<b>L = A + BC + BD</b>。'
+    },
+    {
+      t:'【经典变式5 · 水箱水位报警电路】',
+      q:'水箱有低(A)、中(B)、高(C)三个水位传感器（有水=1，无水=0）。正常水位应满足：高有水则中低必有水，中有水则低必有水。出现异常组合时报警 L=1。',
+      ans:'L = A\'B + A\'C + B\'C',
+      detail:'① 正常状态只有 4 种：000(空)、100(低)、110(中)、111(满) → L=0；<br>② 其余 4 种异常状态 m1(001), m2(010), m3(011), m5(101) → L=1；<br>③ 化简：<b>L = A\'B + A\'C + B\'C</b>（只要上面有水而下面没水就报警！）。'
+    },
+    {
+      t:'【经典变式6 · 3输入一致电路】',
+      q:'当 3 个输入变量 A、B、C 取值完全相同（全 0 或全 1）时输出 L=1，否则输出 L=0。',
+      ans:'L = A\'B\'C\' + ABC',
+      detail:'① 真值表：仅 m0(000) 和 m7(111) 输出 1；<br>② 两格不相邻无法化简 → <b>L = A\'B\'C\' + ABC</b>；<br>③ 2个3输入与门 + 1个2输入或门。'
+    },
+    {
+      t:'【经典变式7 · 2位二进制数值比较（A > B）】',
+      q:'比较两个 2 位无符号二进制数 A1A0 和 B1B0，当 A > B 时输出 L=1。',
+      ans:'L = A1B1\' + A1A0B0\' + A0B1\'B0\'',
+      detail:'① 高位 A1>B1（即 A1B1\'=1）直接判大；<br>② 高位相等（A1=B1）时看低位 A0>B0（A0B0\'=1）；<br>③ 化简得 <b>L = A1B1\' + A1A0B0\' + A0B1\'B0\'</b>。'
+    },
+    {
+      t:'【经典变式8 · 4人表决（A有2票权，其余各1票，≥3票通过）】',
+      q:'A 占 2 票，B、C、D 各占 1 票，总票数 ≥ 3 票时决议通过（注意：这和原题 21 董事长表决完全等价！）。',
+      ans:'L = AB + AC + AD + BCD',
+      detail:'A=1(2票) 时只要 B/C/D 任给 1 票就凑够 3 票；A=0 时必须 B、C、D 全投赞成凑 3 票 → 与原题 21 真值表一模一样：<b>L = AB + AC + AD + BCD</b>！'
+    }
+  ];
+  const c = pick(cases);
+  return {
+    selfEval: true,
+    prompt: `<div style="color:#2563eb;font-size:13px;margin-bottom:4px;">${c.t}</div>${c.q}`,
+    explain: `<b>✅ 最简表达式：</b><span class="mono">${c.ans}</span><br><div style="margin-top:6px">${c.detail}</div>`
+  };
+}
+
+function generateProblem(id) {
+  switch (id) {
+    case 'base': return genBase();
+    case 'comp': return genComp();
+    case 'code': return genCode();
+    case 'wave': return genWave();
+    case 'gwave': return genGateWave();
+    case 'dual': return genDual();
+    case 'kmap': return genKmap();
+    case 'design': return genDesign();
+  }
+}
+
+function selectDrill(id) {
+  curDrill = id;
+  renderDrillGrid();
+  nextProblem();
+}
+
+function nextProblem() {
+  curProblem = generateProblem(curDrill);
+  renderTrainer();
+}
+
+function renderTrainer() {
+  const p = curProblem;
+  const stage = document.getElementById('trainerStage');
+  const dObj = DRILLS.find(x => x.id === curDrill);
+  let fieldsHtml = '';
+  if (!p.selfEval && p.fields) {
+    fieldsHtml = `<div class="tr-inputs">` + p.fields.map((f, i) => `
+      <div class="tr-field">
+        <label>${f.label}</label>
+        <input id="trIn${i}" placeholder="${f.ph || ''}" autocomplete="off" onkeydown="if(event.key==='Enter')checkAnswer()" />
+      </div>`).join('') + `</div>`;
+  }
+  const svgHtml = p.svg ? `<div class="svg-box">${p.svg}</div>` : '';
+  const actionsHtml = p.selfEval
+    ? `<button class="btn btn-primary" onclick="showSolution()">👀 查看完整答案与步骤</button>
+       <button class="btn btn-ok" onclick="selfPass()">✅ 我会了（计入达标）</button>
+       <button class="btn btn-accent" onclick="nextProblem()">🎲 换一组新数据</button>`
+    : `<button class="btn btn-primary" onclick="checkAnswer()">✅ 提交核对</button>
+       <button class="btn btn-soft" onclick="showSolution()">👀 直接看步骤示范</button>
+       <button class="btn btn-accent" onclick="nextProblem()">🎲 换一组新数据</button>`;
+
+  stage.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="tag tag-purple">${dObj.title} · 无限换数</span>
+      <span style="font-size:12px;color:#64748b;font-weight:700;">本模块已做对：${labProg[curDrill]||0} 题</span>
+    </div>
+    <div class="tr-prompt">${p.prompt}</div>
+    ${svgHtml}
+    ${fieldsHtml}
+    <div class="tr-actions">${actionsHtml}</div>
+    <div id="trFb"></div>
+    <div id="trSol" class="hidden" style="margin-top:12px;">
+      ${p.ansSvg ? `<div class="svg-box">${p.ansSvg}</div>` : ''}
+      <div class="step-box"><b>📖 傻瓜分步推导：</b><br>${p.explain}</div>
+    </div>`;
+}
+
+function checkAnswer() {
+  const p = curProblem;
+  let allOk = true;
+  const details = [];
+  p.fields.forEach((f, i) => {
+    const val = norm(document.getElementById('trIn' + i).value);
+    const exp = norm(f.ans);
+    if (val === exp) {
+      details.push(`✔ ${f.label}：${f.ans}`);
+    } else {
+      allOk = false;
+      details.push(`✘ ${f.label}：你填了「${val || '空'}」，正解 <b>${f.ans}</b>`);
+    }
+  });
+  const fb = document.getElementById('trFb');
+  if (allOk) {
+    fb.innerHTML = `<div class="tr-feedback fb-ok">🎉 全对！再换一组新数据巩固一下吧！<br><small>${details.join(' ｜ ')}</small></div>`;
+    if (!p._scored) { p._scored = true; recordPass(curDrill); }
+  } else {
+    fb.innerHTML = `<div class="tr-feedback fb-err">还没全对，看看下面步骤 10 秒就懂：<br><small>${details.join('<br>')}</small></div>`;
+  }
+  document.getElementById('trSol').classList.remove('hidden');
+}
+
+function showSolution() {
+  document.getElementById('trSol').classList.remove('hidden');
+}
+
+function selfPass() {
+  document.getElementById('trSol').classList.remove('hidden');
+  if (!curProblem._scored) {
+    curProblem._scored = true;
+    recordPass(curDrill);
+  }
+  document.getElementById('trFb').innerHTML = `<div class="tr-feedback fb-ok">👍 已记录 +1！点「🎲 换一组新数据」再来一道变式！</div>`;
+}
+
+/* Init */
+renderOrigList();
+updateProgUI();
+nextProblem();
+</script>
+</body>
+</html>
